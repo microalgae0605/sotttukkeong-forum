@@ -55,6 +55,7 @@
         note: '연말 모임으로 대체했어요.',
         photo: 'images/yearend-2026.webp',
         photoAlt: '연말 모임에 모인 사람들이 식탁에 둘러앉아 브이를 하며 웃고 있는 단체 사진',
+        people: 50, // 함께한 사람 수 (고정 멤버 포함)
       },
     },
   };
@@ -356,6 +357,12 @@
               <img src="${escapeHtml(entry.photo)}" alt="${escapeHtml(entry.photoAlt || '')}" loading="lazy">
             </figure>` : ''}
             <p class="skip-note">${escapeHtml(entry.note || '')}</p>
+            ${entry.people ? `
+            <p class="people-label">함께한 사람 <small>· 모두 ${entry.people}명</small></p>
+            <ul class="people">
+              ${DINNER.hosts.map((h) => personChip(h, false)).join('')}
+              <li class="people-more">외 ${entry.people - DINNER.hosts.length}명</li>
+            </ul>` : ''}
           </article>
         </li>`);
         continue;
