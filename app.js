@@ -18,7 +18,7 @@
     // bio: 이름을 누르면 나오는 간단 소개 (공개된 자료를 바탕으로 쓴 초안이에요)
     hosts: [
       {
-        name: '이동호', role: '성북구 구의원', photo: 'images/member-leedongho.webp',
+        name: '이동호', role: '성북구의회 구의원', photo: 'images/member-leedongho.webp',
         bio: '성북구의회 의원으로 길음2동·월곡1동·월곡2동 지역을 맡고 있어요. '
           + '국민대학교 경영정보학부를 졸업했고, 서울시 지속가능발전위원회와 녹색서울시민위원회 위원으로도 활동하고 있어요.',
       },
