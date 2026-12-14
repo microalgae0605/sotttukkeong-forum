@@ -44,9 +44,13 @@
         photo: 'images/dinner-01.webp',
         photoAlt: '1회차 모임에서 참석자들이 솥뚜껑 테이블에 둘러앉아 손을 모으고 웃고 있는 모습',
       },
-      3: {
+      2: {
         date: '2026-12-30', // 크리스마스(25일)를 피해 수요일로 옮겼어요
       },
+    },
+    // 정기 모임 대신 다른 모임을 한 달 ('연도-월': 안내 문구). 회차 번호는 건너뛰어요.
+    skipMonths: {
+      '2026-11': '이번 달은 연말 모임으로 대신했어요. 너무 많은 분들이 와 주셨어요!',
     },
   };
 
@@ -65,12 +69,27 @@
     while (d.getDay() !== 5) d.setDate(d.getDate() - 1);
     return ymd(d);
   };
-  // rounds에 날짜를 적어 두면 그 날짜를, 없으면 그 달 마지막 주 금요일을 써요
-  const roundDate = (no) => {
-    if (DINNER.rounds[no] && DINNER.rounds[no].date) return DINNER.rounds[no].date;
-    const idx = DINNER.firstMonth - 1 + (no - 1);
-    return lastFriday(DINNER.firstYear + Math.floor(idx / 12), (idx % 12) + 1);
+  // 1회차부터 한 달씩 차례로: 건너뛴 달은 회차 번호 없이 'skip'으로 들어가요.
+  // rounds에 날짜를 적어 두면 그 날짜를, 없으면 그 달 마지막 주 금요일을 써요.
+  const schedule = (untilNo) => {
+    const out = [];
+    let no = 0;
+    for (let i = 0; no < untilNo && i < 1200; i += 1) {
+      const idx = DINNER.firstMonth - 1 + i;
+      const year = DINNER.firstYear + Math.floor(idx / 12);
+      const month = (idx % 12) + 1;
+      const key = `${year}-${pad(month)}`;
+      if (DINNER.skipMonths[key]) {
+        out.push({ skip: true, year, month, note: DINNER.skipMonths[key] });
+      } else {
+        no += 1;
+        const r = DINNER.rounds[no];
+        out.push({ no, date: (r && r.date) || lastFriday(year, month) });
+      }
+    }
+    return out;
   };
+  const roundDate = (no) => schedule(no).at(-1).date;
   const nextRoundNo = () => {
     const today = todayYmd();
     let no = 1;
@@ -319,9 +338,24 @@
     // 회차 목록 (1회차부터 아래로)
     const list = document.getElementById('roundList');
     const items = [];
-    for (let no = 1; no < nextNo; no += 1) {
+    for (const entry of schedule(nextNo)) {
+      if (entry.skip) {
+        items.push(`
+        <li class="round skipped reveal">
+          <article class="card">
+            <header class="round-head">
+              <h3>${entry.month}월</h3>
+              <span class="badge">연말 모임</span>
+            </header>
+            <p class="skip-note">${escapeHtml(entry.note)}</p>
+          </article>
+        </li>`);
+        continue;
+      }
+      const { no } = entry;
+      if (no >= nextNo) break;
       const r = DINNER.rounds[no] || {};
-      const date = r.date || roundDate(no);
+      const date = entry.date;
       const guests = r.guests || [];
       items.push(`
         <li class="round reveal" data-round="${no}">

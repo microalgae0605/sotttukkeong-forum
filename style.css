@@ -703,6 +703,11 @@ textarea { resize: vertical; min-height: 120px; }
 .round-head h3 { margin: 0; font-size: 1.2rem; letter-spacing: -.02em; }
 .round-head time { color: var(--muted); font-size: .9rem; }
 .round-head .badge { margin-left: auto; }
+.round.skipped::before { background: var(--paper-3); }
+.round.skipped .card { padding: 14px 20px; border-style: dashed; }
+.round.skipped .round-head { margin-bottom: 4px; }
+.round.skipped .badge { background: var(--paper); color: var(--muted); }
+.skip-note { margin: 0; color: var(--muted); font-size: .92rem; }
 .round.upcoming .badge { background: var(--accent); color: var(--accent-ink); }
 
 .round-photo { margin: 0 0 14px; border-radius: 10px; overflow: hidden; background: var(--paper); }
