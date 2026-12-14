@@ -48,9 +48,14 @@
         date: '2026-12-30', // 크리스마스(25일)를 피해 수요일로 옮겼어요
       },
     },
-    // 정기 모임 대신 다른 모임을 한 달 ('연도-월': 안내 문구). 회차 번호는 건너뛰어요.
+    // 정기 모임 대신 다른 모임을 한 달. 회차 번호는 건너뛰어요.
     skipMonths: {
-      '2026-11': '이번 달은 연말 모임으로 대신했어요. 너무 많은 분들이 와 주셨어요!',
+      '2026-11': {
+        label: '연말 모임',
+        note: '연말 모임으로 대체했어요.',
+        photo: 'images/yearend-2026.webp',
+        photoAlt: '연말 모임에 모인 사람들이 식탁에 둘러앉아 브이를 하며 웃고 있는 단체 사진',
+      },
     },
   };
 
@@ -80,7 +85,7 @@
       const month = (idx % 12) + 1;
       const key = `${year}-${pad(month)}`;
       if (DINNER.skipMonths[key]) {
-        out.push({ skip: true, year, month, note: DINNER.skipMonths[key] });
+        out.push({ skip: true, year, month, ...DINNER.skipMonths[key] });
       } else {
         no += 1;
         const r = DINNER.rounds[no];
@@ -345,9 +350,12 @@
           <article class="card">
             <header class="round-head">
               <h3>${entry.month}월</h3>
-              <span class="badge">연말 모임</span>
+              <span class="badge">${escapeHtml(entry.label || '쉬어 가요')}</span>
             </header>
-            <p class="skip-note">${escapeHtml(entry.note)}</p>
+            ${entry.photo ? `<figure class="round-photo">
+              <img src="${escapeHtml(entry.photo)}" alt="${escapeHtml(entry.photoAlt || '')}" loading="lazy">
+            </figure>` : ''}
+            <p class="skip-note">${escapeHtml(entry.note || '')}</p>
           </article>
         </li>`);
         continue;

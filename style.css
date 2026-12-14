@@ -705,7 +705,8 @@ textarea { resize: vertical; min-height: 120px; }
 .round-head .badge { margin-left: auto; }
 .round.skipped::before { background: var(--paper-3); }
 .round.skipped .card { padding: 14px 20px; border-style: dashed; }
-.round.skipped .round-head { margin-bottom: 4px; }
+.round.skipped .round-head { margin-bottom: 10px; }
+.round.skipped .round-photo { margin-bottom: 10px; }
 .round.skipped .badge { background: var(--paper); color: var(--muted); }
 .skip-note { margin: 0; color: var(--muted); font-size: .92rem; }
 .round.upcoming .badge { background: var(--accent); color: var(--accent-ink); }
