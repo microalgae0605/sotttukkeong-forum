@@ -44,6 +44,9 @@
         photo: 'images/dinner-01.webp',
         photoAlt: '1회차 모임에서 참석자들이 솥뚜껑 테이블에 둘러앉아 손을 모으고 웃고 있는 모습',
       },
+      3: {
+        date: '2026-12-30', // 크리스마스(25일)를 피해 수요일로 옮겼어요
+      },
     },
   };
 
@@ -62,7 +65,9 @@
     while (d.getDay() !== 5) d.setDate(d.getDate() - 1);
     return ymd(d);
   };
+  // rounds에 날짜를 적어 두면 그 날짜를, 없으면 그 달 마지막 주 금요일을 써요
   const roundDate = (no) => {
+    if (DINNER.rounds[no] && DINNER.rounds[no].date) return DINNER.rounds[no].date;
     const idx = DINNER.firstMonth - 1 + (no - 1);
     return lastFriday(DINNER.firstYear + Math.floor(idx / 12), (idx % 12) + 1);
   };
