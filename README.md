@@ -22,7 +22,7 @@
 1. Supabase 프로젝트의 **SQL Editor**에서 [`supabase/dinner_reviews.sql`](supabase/dinner_reviews.sql) 내용을 붙여넣고 **Run** (처음 한 번만)
 2. `app.js` 맨 위의 `SUPABASE_URL`, `SUPABASE_KEY`(publishable 키)를 내 프로젝트 값으로 설정
    - ⚠️ `secret` / `service_role` 키는 절대 코드에 넣지 마세요.
-3. 무료 플랜은 일주일 동안 사용이 없으면 일시정지돼요. Supabase 화면에서 **Restore**를 누르면 다시 켜져요.
+3. 무료 플랜은 일주일 동안 사용이 없으면 일시정지돼요. 그래서 GitHub Actions([`.github/workflows/keep-supabase-awake.yml`](.github/workflows/keep-supabase-awake.yml))가 3일마다 한 번씩 깨워 줘요. 그래도 멈췄다면 Supabase 화면에서 **Restore**를 누르면 다시 켜져요.
 
 ## 실행
 
