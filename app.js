@@ -15,6 +15,7 @@
   const DINNER = {
     firstYear: 2026,
     firstMonth: 10, // 1회차: 2026년 10월
+    time: '19시', // 모임 시작 시간 (회차마다 다르면 rounds에 time을 적어요)
     // bio: 이름을 누르면 나오는 간단 소개 (공개된 자료를 바탕으로 쓴 초안이에요)
     hosts: [
       {
@@ -90,12 +91,13 @@
       } else {
         no += 1;
         const r = DINNER.rounds[no];
-        out.push({ no, date: (r && r.date) || lastFriday(year, month) });
+        out.push({ no, date: (r && r.date) || lastFriday(year, month), time: (r && r.time) || DINNER.time });
       }
     }
     return out;
   };
   const roundDate = (no) => schedule(no).at(-1).date;
+  const roundTime = (no) => schedule(no).at(-1).time;
   const nextRoundNo = () => {
     const today = todayYmd();
     let no = 1;
@@ -258,7 +260,7 @@
     // 다음 저녁 모임
     const no = nextRoundNo();
     const date = roundDate(no);
-    app.querySelector('[data-next-date]').textContent = `${no}회차 · ${fmtShort(date)}`;
+    app.querySelector('[data-next-date]').textContent = `${no}회차 · ${fmtShort(date)} ${roundTime(no)}`;
     app.querySelector('[data-next-dday]').textContent = ddayText(date);
 
     setupReveal(app);
@@ -318,7 +320,7 @@
 
     const nextNo = nextRoundNo();
     const nextDate = roundDate(nextNo);
-    app.querySelector('[data-next-date-long]').textContent = `다음 모임 · ${fmtShort(nextDate)}`;
+    app.querySelector('[data-next-date-long]').textContent = `다음 모임 · ${fmtShort(nextDate)} ${roundTime(nextNo)}`;
 
     // 초대장 애니메이션
     const stage = app.querySelector('.invite-stage');
@@ -416,7 +418,7 @@
         <article class="card">
           <header class="round-head">
             <h3>${nextNo}회차</h3>
-            <time datetime="${nextDate}">${fmtLong(nextDate)}</time>
+            <time datetime="${nextDate}">${fmtLong(nextDate)} ${roundTime(nextNo)}</time>
             <span class="badge">준비 중</span>
           </header>
           <div class="upcoming-body">
