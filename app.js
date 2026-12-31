@@ -54,7 +54,7 @@
               + '사단법인 청년과미래에서 \'대한민국 청년의 날\'을 여러 차례 기획했고, 박람회와 지역 축제 등 다양한 행사를 이끌어 왔어요.',
           },
           {
-            name: '황성익', role: '변호사',
+            name: '황성익', role: '변호사', photo: 'images/guest-hwangsungik.webp',
             bio: '법무법인 케이씨엘 파트너 변호사로, 환경·행정규제와 중대재해 분야를 맡고 있어요. '
               + '사단법인 시민 이사로 활동하며, 환경일보에 칼럼 「정·비·공」을 연재하고 있어요.',
           },
@@ -291,7 +291,7 @@
 
   const personChip = (p, guest) => `<li class="${guest ? 'guest' : ''}">
       <button type="button" class="person-btn" data-person="${personId(p)}" aria-expanded="false">
-        ${p.photo ? `<img class="chip-photo" src="${escapeHtml(p.photo)}" alt="" loading="lazy">` : ''}<b>${escapeHtml(p.name)}</b>${p.role ? ` · ${escapeHtml(p.role)}` : ''}
+        ${p.photo ? `<img class="chip-photo" src="${escapeHtml(p.photo)}" alt="" loading="lazy">` : ''}<span><b>${escapeHtml(p.name)}</b>${p.role ? ` · ${escapeHtml(p.role)}` : ''}</span>
       </button></li>`;
 
   const avatarHtml = (p) => (p.photo
