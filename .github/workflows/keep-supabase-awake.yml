@@ -1,25 +1,47 @@
-# Supabase 무료 플랜은 일주일 동안 사용이 없으면 일시정지돼요.
-# 3일마다 후기 목록을 한 번 읽어서 프로젝트가 잠들지 않게 깨워 줘요.
-name: Supabase 깨우기
+# Supabase 무료 플랜은 오래 쓰지 않으면 일시정지돼요.
+# 매일 한 번 후기 목록을 읽어서 프로젝트를 깨우고,
+# 읽은 후기를 backups/dinner_reviews.json 에 백업해 둬요.
+name: Supabase 깨우기 · 후기 백업
 
 on:
   schedule:
-    - cron: "17 3 */3 * *" # 3일마다 (한국 시간 낮 12시 17분쯤)
+    - cron: "17 3 * * *" # 매일 (한국 시간 낮 12시 17분쯤)
   workflow_dispatch: # Actions 탭에서 직접 실행할 수도 있어요
+
+permissions:
+  contents: write # 백업 파일을 저장소에 커밋하기 위해 필요해요
 
 jobs:
   ping:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: 후기 목록 한 번 읽기
+      - uses: actions/checkout@v4
+
+      - name: 후기 목록 읽기 (Supabase 깨우기)
         env:
           # app.js에 있는 공개용(publishable) 키와 같은 값이에요
           SUPABASE_URL: https://znsvaelbahbxktwyxjnd.supabase.co
           SUPABASE_KEY: sb_publishable_2fr5YSlFRZ25AqdDBB2v5Q_mfNRwIIC
         run: |
           curl --fail --silent --show-error --retry 3 --retry-delay 10 \
-            "$SUPABASE_URL/rest/v1/dinner_reviews?select=id&limit=1" \
-            -H "apikey: $SUPABASE_KEY"
-          echo
+            "$SUPABASE_URL/rest/v1/dinner_reviews?select=id,round_no,author,body,created_at&order=created_at.asc&limit=10000" \
+            -H "apikey: $SUPABASE_KEY" -o reviews.json
+          # 제대로 된 목록을 받았을 때만 백업해요 (실패하면 예전 백업을 그대로 둬요)
+          python3 -c "import json; d=json.load(open('reviews.json')); assert isinstance(d, list); print(f'후기 {len(d)}개 읽음')"
+          mkdir -p backups
+          python3 -c "import json; d=json.load(open('reviews.json')); json.dump(d, open('backups/dinner_reviews.json','w'), ensure_ascii=False, indent=2); open('backups/dinner_reviews.json','a').write('\n')"
+          rm reviews.json
           echo "Supabase 깨우기 완료"
+
+      - name: 바뀐 후기가 있으면 백업 커밋
+        run: |
+          if git diff --quiet -- backups/dinner_reviews.json && git ls-files --error-unmatch backups/dinner_reviews.json >/dev/null 2>&1; then
+            echo "바뀐 후기 없음"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add backups/dinner_reviews.json
+          git commit -m "저녁 모임 후기 백업"
+          git push

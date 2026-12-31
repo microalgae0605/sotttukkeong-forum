@@ -476,10 +476,30 @@
       if (token === viewToken) renderReviews(all);
     });
 
-    loadReviews().catch(() => {
+    // Supabase가 잠시 멈췄을 때는 GitHub에 매일 저장되는 백업에서 후기를 보여 줘요
+    const loadBackup = async () => {
+      const res = await fetch('backups/dinner_reviews.json', { cache: 'no-store' });
+      if (!res.ok) throw new Error('no backup');
+      const all = await res.json();
+      if (!Array.isArray(all)) throw new Error('bad backup');
+      return all;
+    };
+
+    loadReviews().catch(async () => {
       if (token !== viewToken) return;
+      let backup = null;
+      try { backup = await loadBackup(); } catch { /* 백업 없음 */ }
+      if (token !== viewToken) return;
+      if (backup) {
+        renderReviews(backup);
+        app.querySelectorAll('[data-review-form]').forEach((form) => {
+          form.querySelector('.form-error').textContent = '지금은 서버 점검 중이라 새 후기를 남길 수 없어요. 저장된 후기만 보여 드려요.';
+          form.querySelector('button[type="submit"]').disabled = true;
+        });
+        return;
+      }
       app.querySelectorAll('[data-reviews]').forEach((ul) => {
-        ul.innerHTML = '<li class="review-empty">후기 기능을 준비하고 있어요.</li>';
+        ul.innerHTML = '<li class="review-empty">후기를 불러오지 못했어요. 잠시 뒤에 다시 들어와 주세요.</li>';
       });
     });
 
