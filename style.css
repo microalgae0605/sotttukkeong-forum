@@ -710,7 +710,7 @@ textarea { resize: vertical; min-height: 120px; }
 .round.upcoming .badge { background: var(--accent); color: var(--accent-ink); }
 
 .round-photo { margin: 0 0 14px; border-radius: 10px; overflow: hidden; background: var(--paper); }
-.round-photo img { display: block; width: 100%; height: auto; transition: transform .6s ease; }
+.round-photo img { display: block; width: 100%; height: auto; max-height: 640px; object-fit: contain; transition: transform .6s ease; }
 .round-photo:hover img { transform: scale(1.02); }
 .round-photo figcaption { font-size: .8rem; color: var(--muted); padding: 6px 10px; }
 

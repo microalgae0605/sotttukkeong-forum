@@ -47,6 +47,17 @@
       },
       2: {
         date: '2026-12-30', // 크리스마스(25일)를 피해 수요일로 옮겼어요
+        guests: [
+          { name: '곽희도' },
+          {
+            name: '황성익', role: '변호사',
+            bio: '법무법인 케이씨엘 파트너 변호사로, 환경·행정규제와 중대재해 분야를 맡고 있어요. '
+              + '사단법인 시민 이사로 활동하며, 환경일보에 칼럼 「정·비·공」을 연재하고 있어요.',
+          },
+          { name: '쓰줍게', photo: 'images/guest-sseujupge.webp' },
+        ],
+        photo: 'images/dinner-02.webp',
+        photoAlt: '2회차 모임에서 참석자들이 식탁에 앉아 손가락 하트를 하며 찍은 사진',
       },
     },
     // 정기 모임 대신 다른 모임을 한 달. 회차 번호는 건너뛰어요.
@@ -272,7 +283,7 @@
 
   const personChip = (p, guest) => `<li class="${guest ? 'guest' : ''}">
       <button type="button" class="person-btn" data-person="${personId(p)}" aria-expanded="false">
-        ${p.photo ? `<img class="chip-photo" src="${escapeHtml(p.photo)}" alt="" loading="lazy">` : ''}<b>${escapeHtml(p.name)}</b> · ${escapeHtml(p.role)}
+        ${p.photo ? `<img class="chip-photo" src="${escapeHtml(p.photo)}" alt="" loading="lazy">` : ''}<b>${escapeHtml(p.name)}</b>${p.role ? ` · ${escapeHtml(p.role)}` : ''}
       </button></li>`;
 
   const avatarHtml = (p) => (p.photo
@@ -282,7 +293,7 @@
   const bioHtml = (p) => `
       <div class="bio-head">
         ${avatarHtml(p)}
-        <div><strong>${escapeHtml(p.name)}</strong><span>${escapeHtml(p.role)}</span></div>
+        <div><strong>${escapeHtml(p.name)}</strong>${p.role ? `<span>${escapeHtml(p.role)}</span>` : ''}</div>
         <button type="button" class="bio-close" aria-label="소개 닫기">×</button>
       </div>
       <p>${escapeHtml(p.bio || '소개를 준비하고 있어요.')}</p>`;
