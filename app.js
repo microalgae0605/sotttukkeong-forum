@@ -362,7 +362,7 @@
       </li>`).join('');
     setupBios(app);
 
-    // 회차 목록 (1회차부터 아래로)
+    // 회차 목록 (다음 모임과 최근 모임이 위로 오도록 1회차부터 모은 뒤 뒤집어요)
     const list = document.getElementById('roundList');
     const items = [];
     for (const entry of schedule(nextNo)) {
@@ -454,7 +454,7 @@
           </div>
         </article>
       </li>`);
-    list.innerHTML = items.join('');
+    list.innerHTML = items.reverse().join('');
     setupReveal(app);
 
     // 후기
