@@ -54,7 +54,7 @@
             bio: '법무법인 케이씨엘 파트너 변호사로, 환경·행정규제와 중대재해 분야를 맡고 있어요. '
               + '사단법인 시민 이사로 활동하며, 환경일보에 칼럼 「정·비·공」을 연재하고 있어요.',
           },
-          { name: '쓰줍게', photo: 'images/guest-sseujupge.webp' },
+          { name: '쓰줍게', role: '변호사', photo: 'images/guest-sseujupge.webp' },
         ],
         photo: 'images/dinner-02.webp',
         photoAlt: '2회차 모임에서 참석자들이 식탁에 앉아 손가락 하트를 하며 찍은 사진',
